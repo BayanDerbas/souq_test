@@ -3,14 +3,12 @@ import '../../../../core/constants/app_colors.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
   final String greeting;
-  final String userName;
   final int cartCount;
   final VoidCallback onCartTap;
 
   const CustomHomeAppBar({
     super.key,
     required this.greeting,
-    required this.userName,
     required this.cartCount,
     required this.onCartTap,
   });
@@ -50,10 +48,8 @@ class CustomHomeAppBar extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(userName,
-                style: const TextStyle(color: AppColors.white, fontWeight: FontWeight.bold, fontSize: 16)),
             Text(greeting,
-                style: TextStyle(color: AppColors.white.withValues(alpha: 0.8), fontSize: 12)),
+                style: TextStyle(color: AppColors.white.withValues(alpha: 0.8), fontSize: 18, fontWeight: FontWeight.w700)),
           ],
         ),
       ],

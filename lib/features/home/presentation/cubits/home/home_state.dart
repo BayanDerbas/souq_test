@@ -2,13 +2,18 @@ part of 'home_cubit.dart';
 
 enum HomeStatus { initial, loading, loaded, failure }
 
+const String kAllCategoryId = 'all';
+
 class HomeState extends Equatable {
   final HomeStatus status;
-  final List<CategoryModel> categories;
-  final List<ProductModel> products;
+
+  final List<String> categories;
+
+  final List<ProductEntity> products;
   final String selectedCategoryId;
   final String searchQuery;
   final int cartCount;
+  final String? errorMessage;
 
   const HomeState({
     required this.status,
@@ -17,32 +22,37 @@ class HomeState extends Equatable {
     required this.selectedCategoryId,
     required this.searchQuery,
     required this.cartCount,
+    this.errorMessage,
   });
 
   factory HomeState.initial() => const HomeState(
         status: HomeStatus.initial,
-        categories: [],
+        categories: [kAllCategoryId],
         products: [],
-        selectedCategoryId: 'all',
+        selectedCategoryId: kAllCategoryId,
         searchQuery: '',
         cartCount: 0,
       );
 
-  List<ProductModel> get filteredProducts {
+  List<ProductEntity> get filteredProducts {
+    final query = searchQuery.trim().toLowerCase();
     return products.where((p) {
       final matchesQuery =
-          searchQuery.isEmpty || p.name.contains(searchQuery);
-      return matchesQuery;
+          query.isEmpty || p.name.toLowerCase().contains(query);
+      final matchesCategory = selectedCategoryId == kAllCategoryId ||
+          p.category == selectedCategoryId;
+      return matchesQuery && matchesCategory;
     }).toList();
   }
 
   HomeState copyWith({
     HomeStatus? status,
-    List<CategoryModel>? categories,
-    List<ProductModel>? products,
+    List<String>? categories,
+    List<ProductEntity>? products,
     String? selectedCategoryId,
     String? searchQuery,
     int? cartCount,
+    String? errorMessage,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -51,6 +61,7 @@ class HomeState extends Equatable {
       selectedCategoryId: selectedCategoryId ?? this.selectedCategoryId,
       searchQuery: searchQuery ?? this.searchQuery,
       cartCount: cartCount ?? this.cartCount,
+      errorMessage: errorMessage,
     );
   }
 
@@ -62,5 +73,6 @@ class HomeState extends Equatable {
         selectedCategoryId,
         searchQuery,
         cartCount,
+        errorMessage,
       ];
 }

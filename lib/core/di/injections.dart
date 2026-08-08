@@ -3,12 +3,18 @@ import '../../features/auth/auth/data/login/data_services/login_service.dart';
 import '../../features/auth/auth/data/login/repositories/login_repository_impl.dart';
 import '../../features/auth/auth/domain/login/repositories/login_repository.dart';
 import '../../features/auth/auth/domain/login/usecases/login_usecase.dart';
-import '../../features/auth/auth/presentation/cubits/login_cubit.dart';
+import '../../features/auth/auth/presentation/cubits/login/login_cubit.dart';
 import '../../features/auth/auth/data/signup/data_services/signup_service.dart';
 import '../../features/auth/auth/data/signup/repositories/signup_repository_impl.dart';
 import '../../features/auth/auth/domain/signup/repositories/signup_repository.dart';
 import '../../features/auth/auth/domain/signup/usecases/signup_usecase.dart';
 import '../../features/auth/auth/presentation/cubits/signup/signup_cubit.dart';
+import '../../features/home/data/data_services/home_service.dart';
+import '../../features/home/data/repositories/home_repository_impl.dart';
+import '../../features/home/domain/repositories/home_repository.dart';
+import '../../features/home/domain/usecases/get_cateogries_usecase.dart';
+import '../../features/home/domain/usecases/get_product_usecase.dart';
+import '../../features/home/presentation/cubits/home/home_cubit.dart';
 import '../networks/dio_factory.dart';
 
 final getIt = GetIt.instance;
@@ -39,4 +45,16 @@ Future<void> setupServiceLocator() async {
   getIt.registerLazySingleton(() => SignupUseCase(getIt()));
 
   getIt.registerFactory(() => SignupCubit(getIt()));
+
+  // ── Home ───────────────────────────────────────────────
+  getIt.registerLazySingleton<HomeService>(() => HomeService(getIt()));
+
+  getIt.registerLazySingleton<HomeRepository>(
+    () => HomeRepositoryImpl(getIt()),
+  );
+
+  getIt.registerLazySingleton(() => GetProductsUseCase(getIt()));
+  getIt.registerLazySingleton(() => GetCategoriesUseCase(getIt()));
+
+  getIt.registerFactory(() => HomeCubit(getIt(), getIt()));
 }

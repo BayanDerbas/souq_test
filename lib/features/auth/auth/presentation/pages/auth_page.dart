@@ -12,7 +12,7 @@ import '../../../../../core/widgets/custom_text_field.dart';
 import '../../domain/signup/usecases/signup_usecase.dart';
 import '../cubits/signup/signup_cubit.dart';
 import '../../domain/login/usecases/login_usecase.dart';
-import '../cubits/login_cubit.dart';
+import '../cubits/login/login_cubit.dart';
 import '../widgets/custom_brand_header.dart';
 import '../widgets/custom_auth_tab_switcher.dart';
 import '../widgets/custom_password_field.dart';
@@ -190,7 +190,7 @@ class _LoginForm extends StatelessWidget {
       child: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           if (state.status == LoginStatus.success) {
-            context.push(AppRoutes.home);
+            context.go(AppRoutes.home);
           }
         },
         builder: (context, state) {
@@ -243,7 +243,7 @@ class _SignupForm extends StatelessWidget {
           if (state.status == SignupStatus.success) {
             final authState = context.findAncestorStateOfType<_AuthPageState>();
             authState?._switchTo(true);
-            context.push(AppRoutes.home);
+            context.go(AppRoutes.home);
           }
         },
         builder: (context, state) {

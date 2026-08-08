@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import '../../../../../../core/networks/failures.dart';
+import '../../../../../../core/utils/storage/secure_storage.dart';
 import '../../../domain/login/entities/login_entity.dart';
 import '../../../domain/login/repositories/login_repository.dart';
 import '../data_services/login_service.dart';
@@ -20,6 +21,7 @@ class LoginRepositoryImpl implements LoginRepository {
       final response = await loginService.login(
         LoginRequestModel(username: username, password: password),
       );
+      await SecureStorage.saveToken(response.token!);
       return Right(LoginEntity(token: response.token));
     } on DioException catch (e) {
       return Left(Failures.fromDioError(e));

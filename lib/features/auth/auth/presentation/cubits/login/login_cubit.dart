@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/login/usecases/login_usecase.dart';
+import '../../../domain/login/usecases/login_usecase.dart';
 
 part 'login_state.dart';
 

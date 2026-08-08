@@ -7,7 +7,7 @@ class CustomSearchBar extends StatelessWidget {
 
   const CustomSearchBar({
     super.key,
-    this.hintText = 'ابحث عن منتج...',
+    this.hintText = '...ابحث عن منتج',
     this.onChanged,
   });
 
@@ -23,7 +23,7 @@ class CustomSearchBar extends StatelessWidget {
         prefixIcon: const Icon(Icons.search_rounded, color: AppColors.primaryPurple),
         filled: true,
         fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,

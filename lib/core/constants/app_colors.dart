@@ -15,6 +15,7 @@ class AppColors {
   static const Color error = Color(0xFFE74C3C);
   static const Color lightGrey = Color(0xFFF0F0F0);
   static const Color grey = Color(0xFFB0B0B0);
+  static const Color black = Color(0xFF000000);
 
   static const LinearGradient backgroundGradient = LinearGradient(
     begin: Alignment.topCenter,
