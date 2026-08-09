@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/custom_loading.dart';
 
 class CustomProductCard extends StatelessWidget {
   final String name;
@@ -136,14 +137,7 @@ class _ProductImage extends StatelessWidget {
       loadingBuilder: (context, child, loadingProgress) {
         if (loadingProgress == null) return child;
         return const Center(
-          child: SizedBox(
-            width: 22,
-            height: 22,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.2,
-              color: AppColors.primaryPurple,
-            ),
-          ),
+          child: CustomLoading(),
         );
       },
       errorBuilder: (context, error, stackTrace) => const _ImagePlaceholder(),

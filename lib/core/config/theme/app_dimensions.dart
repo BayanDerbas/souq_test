@@ -8,15 +8,15 @@ class AppDimensions {
   static const double _tabletBreakpoint = 900.0;
 
   static bool isMobile(BuildContext context) =>
-      MediaQuery.sizeOf(context).width < _mobileBreakpoint;
+      MediaQuery.sizeOf(context).shortestSide < _mobileBreakpoint;
 
   static bool isTablet(BuildContext context) {
-    final w = MediaQuery.sizeOf(context).width;
-    return w >= _mobileBreakpoint && w < _tabletBreakpoint;
+    final s = MediaQuery.sizeOf(context).shortestSide;
+    return s >= _mobileBreakpoint && s < _tabletBreakpoint;
   }
 
   static bool isDesktop(BuildContext context) =>
-      MediaQuery.sizeOf(context).width >= _tabletBreakpoint;
+      MediaQuery.sizeOf(context).shortestSide >= _tabletBreakpoint;
 
   // ── Adaptive helper ────────────────────────────────────────────────────────
   static T adaptive<T>(
@@ -86,8 +86,21 @@ class AppDimensions {
   static double labelFontSize(BuildContext context) =>
       adaptive(context, mobile: 16, tablet: 17, desktop: 18);
 
-  static int productCardGridCount(BuildContext context) =>
-      adaptive(context, mobile: 2, tablet: 4, desktop: 5);
+  // static int productCardGridCount(BuildContext context) {
+  //   final width = MediaQuery.sizeOf(context).width;
+  //   const referenceCardWidth = 170.0;
+
+  //   final count = (width / referenceCardWidth).floor();
+  //   return count.clamp(2, 6);
+  // }
+  static int productCardGridCount(BuildContext context) {
+    final orientation = MediaQuery.orientationOf(context);
+    final isLandscape = orientation == Orientation.landscape;
+
+    if (isDesktop(context)) return 5;
+    if (isTablet(context)) return isLandscape ? 5 : 4;
+    return isLandscape ? 4 : 2;
+  }
 
   static double attachIconContainerSize(BuildContext context) =>
       adaptive(context, mobile: 56, tablet: 64, desktop: 72);

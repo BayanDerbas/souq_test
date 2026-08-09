@@ -5,6 +5,7 @@ import '../../../../core/config/theme/app_dimensions.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/networks/dio_factory.dart';
 import '../../../../core/routes/app_routes.dart';
+import '../../../../core/widgets/custom_loading.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -33,9 +34,10 @@ class _SplashPageState extends State<SplashPage>
       curve: Curves.easeOut,
     );
 
-    _scaleAnimation = Tween<double>(begin: 0.85, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.85,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
 
     _controller.forward();
     _checkAuth();
@@ -72,9 +74,7 @@ class _SplashPageState extends State<SplashPage>
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: AppColors.backgroundGradient,
-        ),
+        decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -105,8 +105,9 @@ class _SplashPageState extends State<SplashPage>
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.black
-                                          .withValues(alpha: 0.12),
+                                      color: AppColors.black.withValues(
+                                        alpha: 0.12,
+                                      ),
                                       blurRadius: 24,
                                       offset: const Offset(0, 8),
                                     ),
@@ -136,8 +137,9 @@ class _SplashPageState extends State<SplashPage>
                                 'تسؤق بأسلوب مختلف',
                                 style: TextStyle(
                                   fontSize: AppDimensions.fontM,
-                                  color: AppColors.white
-                                      .withValues(alpha: 0.85),
+                                  color: AppColors.white.withValues(
+                                    alpha: 0.85,
+                                  ),
                                 ),
                               ),
                             ],
@@ -145,27 +147,7 @@ class _SplashPageState extends State<SplashPage>
                         ),
                       ),
                       Gap(AppDimensions.spaceXXXL),
-                      FadeTransition(
-                        opacity: _fadeAnimation,
-                        child: SizedBox(
-                          width: AppDimensions.adaptive<double>(
-                            context,
-                            mobile: 28,
-                            tablet: 32,
-                            desktop: 34,
-                          ),
-                          height: AppDimensions.adaptive<double>(
-                            context,
-                            mobile: 28,
-                            tablet: 32,
-                            desktop: 34,
-                          ),
-                          child: const CircularProgressIndicator(
-                            color: AppColors.white,
-                            strokeWidth: 2.5,
-                          ),
-                        ),
-                      ),
+                      const CustomLoading(color: AppColors.white),
                     ],
                   ),
                 ),

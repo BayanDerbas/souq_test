@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 import '../config/theme/app_dimensions.dart';
+import 'custom_loading.dart';
 
 class CustomGradientButton extends StatelessWidget {
   final String label;
@@ -55,14 +56,7 @@ class CustomGradientButton extends StatelessWidget {
             onTap: isLoading ? null : onPressed,
             child: Center(
               child: isLoading
-                  ? SizedBox(
-                      width: fontSize + 6,
-                      height: fontSize + 6,
-                      child: const CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        valueColor: AlwaysStoppedAnimation(AppColors.white),
-                      ),
-                    )
+                  ? const CustomLoading(color: AppColors.white,)
                   : Text(
                       label,
                       style: TextStyle(

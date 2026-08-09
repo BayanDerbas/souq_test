@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/config/theme/app_dimensions.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/di/injections.dart';
+import '../../../../core/routes/app_routes.dart';
+import '../../../../core/utils/helper/categories_helper.dart';
+import '../../../../core/widgets/custom_loading.dart';
 import '../../../../core/widgets/custom_refresh_indicator.dart';
 import '../../domain/usecases/get_cateogries_usecase.dart';
 import '../../domain/usecases/get_product_usecase.dart';
@@ -12,41 +16,6 @@ import '../widgets/custom_category_chip.dart';
 import '../widgets/custom_home_app_bar.dart';
 import '../widgets/custom_product_card.dart';
 import '../widgets/custom_search_bar.dart';
-import '../widgets/custom_section_title.dart';
-
-String _categoryLabel(String categoryId) {
-  switch (categoryId) {
-    case kAllCategoryId:
-      return 'الكل';
-    case 'electronics':
-      return 'إلكترونيات';
-    case 'jewelery':
-      return 'مجوهرات';
-    case "men's clothing":
-      return 'ملابس رجالية';
-    case "women's clothing":
-      return 'ملابس نسائية';
-    default:
-      return categoryId[0].toUpperCase() + categoryId.substring(1);
-  }
-}
-
-IconData _categoryIcon(String categoryId) {
-  switch (categoryId) {
-    case kAllCategoryId:
-      return Icons.apps_rounded;
-    case 'electronics':
-      return Icons.devices_other_rounded;
-    case 'jewelery':
-      return Icons.diamond_outlined;
-    case "men's clothing":
-      return Icons.checkroom_rounded;
-    case "women's clothing":
-      return Icons.checkroom_rounded;
-    default:
-      return Icons.category_rounded;
-  }
-}
 
 class _AnimatedProductCard extends StatefulWidget {
   final int index;
@@ -92,10 +61,9 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => HomeCubit(
-        getIt<GetProductsUseCase>(),
-        getIt<GetCategoriesUseCase>(),
-      )..loadHomeData(),
+      create: (_) =>
+          HomeCubit(getIt<GetProductsUseCase>(), getIt<GetCategoriesUseCase>())
+            ..loadHomeData(),
       child: Builder(
         builder: (context) {
           final cubit = context.read<HomeCubit>();
@@ -106,12 +74,8 @@ class HomePage extends StatelessWidget {
               builder: (context, state) {
                 if (state.status == HomeStatus.loading ||
                     state.status == HomeStatus.initial) {
-                  return const Center(
-                    child: CircularProgressIndicator(
-                        color: AppColors.primaryPurple),
-                  );
+                  return const Center(child: CustomLoading());
                 }
-
                 if (state.status == HomeStatus.failure) {
                   return CustomRefreshIndicator(
                     onRefresh: cubit.loadHomeData,
@@ -128,17 +92,20 @@ class HomePage extends StatelessWidget {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(Icons.error_outline_rounded,
-                                          color: AppColors.error, size: 40),
+                                      const Icon(
+                                        Icons.error_outline_rounded,
+                                        color: AppColors.error,
+                                        size: 40,
+                                      ),
                                       const Gap(12),
                                       Text(
                                         state.errorMessage ??
                                             'حدث خطأ أثناء تحميل البيانات',
                                         textDirection: TextDirection.rtl,
                                         textAlign: TextAlign.center,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodyMedium,
                                       ),
                                       const Gap(16),
                                       ElevatedButton(
@@ -160,10 +127,12 @@ class HomePage extends StatelessWidget {
                 return SafeArea(
                   child: LayoutBuilder(
                     builder: (context, constraints) {
-                      final crossAxisCount =
-                          AppDimensions.productCardGridCount(context);
-                      final horizontalPadding =
-                          AppDimensions.horizontalPadding(context);
+                      final crossAxisCount = AppDimensions.productCardGridCount(
+                        context,
+                      );
+                      final horizontalPadding = AppDimensions.horizontalPadding(
+                        context,
+                      );
 
                       return CustomRefreshIndicator(
                         onRefresh: cubit.loadHomeData,
@@ -172,10 +141,15 @@ class HomePage extends StatelessWidget {
                           slivers: [
                             SliverToBoxAdapter(
                               child: Container(
-                                padding: EdgeInsets.fromLTRB(horizontalPadding,
-                                    16, horizontalPadding, 28),
+                                padding: EdgeInsets.fromLTRB(
+                                  horizontalPadding,
+                                  16,
+                                  horizontalPadding,
+                                  28,
+                                ),
                                 decoration: const BoxDecoration(
-                                    gradient: AppColors.backgroundGradient),
+                                  gradient: AppColors.backgroundGradient,
+                                ),
                                 child: Column(
                                   children: [
                                     CustomHomeAppBar(
@@ -185,7 +159,8 @@ class HomePage extends StatelessWidget {
                                     ),
                                     const Gap(20),
                                     CustomSearchBar(
-                                        onChanged: cubit.searchChanged),
+                                      onChanged: cubit.searchChanged,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -193,8 +168,9 @@ class HomePage extends StatelessWidget {
                             SliverToBoxAdapter(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(
-                                    vertical: 16,
-                                    horizontal: horizontalPadding),
+                                  vertical: 16,
+                                  horizontal: horizontalPadding,
+                                ),
                                 child: SizedBox(
                                   height: 40,
                                   child: ListView.separated(
@@ -206,11 +182,11 @@ class HomePage extends StatelessWidget {
                                       final categoryId =
                                           state.categories[index];
                                       return CustomCategoryChip(
-                                        label: _categoryLabel(categoryId),
-                                        icon: _categoryIcon(categoryId),
+                                        label: categoryLabel(categoryId),
+                                        icon: categoryIcon(categoryId),
                                         isSelected:
                                             state.selectedCategoryId ==
-                                                categoryId,
+                                            categoryId,
                                         onTap: () =>
                                             cubit.selectCategory(categoryId),
                                       );
@@ -220,43 +196,42 @@ class HomePage extends StatelessWidget {
                               ),
                             ),
                             SliverPadding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: horizontalPadding),
-                              sliver: SliverToBoxAdapter(
-                                child:
-                                    CustomSectionTitle(title: 'الأكثر مبيعاً'),
+                              padding: EdgeInsets.fromLTRB(
+                                horizontalPadding,
+                                12,
+                                horizontalPadding,
+                                24,
                               ),
-                            ),
-                            SliverPadding(
-                              padding: EdgeInsets.fromLTRB(horizontalPadding,
-                                  12, horizontalPadding, 24),
                               sliver: SliverGrid(
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: crossAxisCount,
-                                  mainAxisSpacing: 16,
-                                  crossAxisSpacing: 16,
-                                  childAspectRatio: 0.68,
-                                ),
-                                delegate: SliverChildBuilderDelegate(
-                                  (context, index) {
-                                    final product =
-                                        state.filteredProducts[index];
-                                    return _AnimatedProductCard(
-                                      index: index,
-                                      child: CustomProductCard(
-                                        name: product.name,
-                                        price: product.price,
-                                        imageUrl: product.imageUrl,
-                                        rating: product.rating,
-                                        onTap: () {},
-                                        onAddToCart: () =>
-                                            cubit.addToCart(product),
+                                      crossAxisCount: crossAxisCount,
+                                      mainAxisSpacing: 16,
+                                      crossAxisSpacing: 16,
+                                      childAspectRatio: 0.68,
+                                    ),
+                                delegate: SliverChildBuilderDelegate((
+                                  context,
+                                  index,
+                                ) {
+                                  final product = state.filteredProducts[index];
+                                  return _AnimatedProductCard(
+                                    index: index,
+                                    child: CustomProductCard(
+                                      name: product.name,
+                                      price: product.price,
+                                      imageUrl: product.imageUrl,
+                                      rating: product.rating,
+                                      onTap: () => context.push(
+                                        AppRoutes.productDetailsPath(
+                                          product.id!,
+                                        ),
                                       ),
-                                    );
-                                  },
-                                  childCount: state.filteredProducts.length,
-                                ),
+                                      onAddToCart: () =>
+                                          cubit.addToCart(product),
+                                    ),
+                                  );
+                                }, childCount: state.filteredProducts.length),
                               ),
                             ),
                           ],

@@ -4,4 +4,5 @@ class ApiConstants {
   static const signup = '/users';
   static const products = '/products';
   static const categories = '/products/categories';
+  static const productDetails = '/products/{id}';
 }

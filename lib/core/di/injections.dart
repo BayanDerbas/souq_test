@@ -15,6 +15,11 @@ import '../../features/home/domain/repositories/home_repository.dart';
 import '../../features/home/domain/usecases/get_cateogries_usecase.dart';
 import '../../features/home/domain/usecases/get_product_usecase.dart';
 import '../../features/home/presentation/cubits/home/home_cubit.dart';
+import '../../features/product_details/data/data_sources/product_service.dart';
+import '../../features/product_details/data/repositories/product_repositpry_impl.dart';
+import '../../features/product_details/domain/repositories/product_repository.dart';
+import '../../features/product_details/domain/usecase/get_product_details_usecase.dart';
+import '../../features/product_details/presentation/cubits/product_details_cubit.dart';
 import '../networks/dio_factory.dart';
 
 final getIt = GetIt.instance;
@@ -57,4 +62,14 @@ Future<void> setupServiceLocator() async {
   getIt.registerLazySingleton(() => GetCategoriesUseCase(getIt()));
 
   getIt.registerFactory(() => HomeCubit(getIt(), getIt()));
+  // ── Product Details ─────────────────────────────────────
+  getIt.registerLazySingleton<ProductService>(() => ProductService(getIt()));
+
+  getIt.registerLazySingleton<ProductRepository>(
+    () => ProductRepositoryImpl(getIt()),
+  );
+
+  getIt.registerLazySingleton(() => GetProductDetailsUseCase(getIt()));
+
+  getIt.registerFactory(() => ProductDetailsCubit(getIt()));
 }
