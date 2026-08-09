@@ -43,6 +43,7 @@ class DioFactory {
   }
 
   static Future<bool> isLoggedIn() async {
+    // SecureStorage.clearAll();
     final token = await SecureStorage.getToken();
     return token != null && token.isNotEmpty;
   }

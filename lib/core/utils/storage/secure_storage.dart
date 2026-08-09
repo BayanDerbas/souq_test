@@ -14,6 +14,7 @@ class SecureStorage {
     await _storage.write(key: _tokenKey, value: token);
   }
 
+
   static Future<String?> getToken() async {
     return _storage.read(key: _tokenKey);
   }

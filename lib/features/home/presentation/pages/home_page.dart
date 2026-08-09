@@ -73,21 +73,42 @@ class HomePage extends StatelessWidget {
 
           return BlocListener<HomeCubit, HomeState>(
             listenWhen: (previous, current) =>
-                previous.cartEventId != current.cartEventId,
+                previous.cartEventId != current.cartEventId ||
+                previous.errorMessage != current.errorMessage,
             listener: (context, state) {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: const Text(
-                      'تمت إضافة المنتج إلى السلة بنجاح',
-                      textDirection: TextDirection.rtl,
+              if (state.errorMessage != null &&
+                  state.errorMessage!.isNotEmpty) {
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        state.errorMessage!,
+                        textDirection: TextDirection.rtl,
+                      ),
+                      backgroundColor: AppColors.error,
+                      behavior: SnackBarBehavior.floating,
+                      duration: const Duration(seconds: 2),
                     ),
-                    backgroundColor: AppColors.primaryPurple,
-                    behavior: SnackBarBehavior.floating,
-                    duration: const Duration(seconds: 2),
-                  ),
-                );
+                  );
+                return;
+              }
+
+              if (state.cartEventId > 0) {
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      content: const Text(
+                        'تمت إضافة المنتج إلى السلة بنجاح',
+                        textDirection: TextDirection.rtl,
+                      ),
+                      backgroundColor: AppColors.primaryPurple,
+                      behavior: SnackBarBehavior.floating,
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+              }
             },
             child: Scaffold(
               backgroundColor: const Color(0xFFF3F0FA),
@@ -179,6 +200,8 @@ class HomePage extends StatelessWidget {
                                         greeting: 'مرحباً بك',
                                         onCartTap: () =>
                                             context.push(AppRoutes.cart),
+                                        onProfileTap: () =>
+                                            context.push(AppRoutes.profile),
                                       ),
                                       const Gap(20),
                                       CustomSearchBar(

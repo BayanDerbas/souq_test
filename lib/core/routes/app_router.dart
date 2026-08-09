@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/auth/presentation/pages/auth_page.dart';
+import '../../features/auth/profile/presentation/pages/profile_page.dart';
 import '../../features/cart/presentation/pages/cart_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/product_details/presentation/pages/product_details_page.dart';
@@ -12,11 +13,8 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash,
-      errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Text('الصفحة غير موجودة: ${state.uri}'),
-      ),
-    ),
+    errorBuilder: (context, state) =>
+        Scaffold(body: Center(child: Text('الصفحة غير موجودة: ${state.uri}'))),
     routes: [
       GoRoute(
         path: AppRoutes.splash,
@@ -50,7 +48,12 @@ class AppRouter {
         path: AppRoutes.cart,
         name: 'cart',
         builder: (context, state) => const CartPage(),
-),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        name: 'profile',
+        builder: (context, state) => const ProfilePage(),
+      ),
     ],
   );
 }

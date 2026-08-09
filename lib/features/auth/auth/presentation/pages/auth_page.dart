@@ -38,9 +38,7 @@ class _AuthPageState extends State<AuthPage> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: AppColors.backgroundGradient,
-        ),
+        decoration: const BoxDecoration(gradient: AppColors.backgroundGradient),
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -92,8 +90,7 @@ class _AuthPageState extends State<AuthPage> {
                             topLeft: Radius.circular(AppDimensions.radiusXL),
                             topRight: Radius.circular(AppDimensions.radiusXL),
                             bottomLeft: Radius.circular(AppDimensions.radiusL),
-                            bottomRight:
-                                Radius.circular(AppDimensions.radiusL),
+                            bottomRight: Radius.circular(AppDimensions.radiusL),
                           ),
                           boxShadow: [
                             BoxShadow(
@@ -119,8 +116,7 @@ class _AuthPageState extends State<AuthPage> {
                               alignment: Alignment.topCenter,
                               child: ClipRect(
                                 child: AnimatedSwitcher(
-                                  duration:
-                                      const Duration(milliseconds: 260),
+                                  duration: const Duration(milliseconds: 260),
                                   switchInCurve: Curves.easeOut,
                                   switchOutCurve: Curves.easeIn,
                                   transitionBuilder: (child, animation) {
@@ -128,8 +124,8 @@ class _AuthPageState extends State<AuthPage> {
                                         child.key == ValueKey(_isLoginSelected);
                                     final beginOffset = isEntering
                                         ? (_isLoginSelected
-                                            ? const Offset(0.25, 0)
-                                            : const Offset(-0.25, 0))
+                                              ? const Offset(0.25, 0)
+                                              : const Offset(-0.25, 0))
                                         : Offset.zero;
                                     return SlideTransition(
                                       position: Tween<Offset>(
@@ -144,21 +140,18 @@ class _AuthPageState extends State<AuthPage> {
                                   },
                                   layoutBuilder:
                                       (currentChild, previousChildren) {
-                                    return Stack(
-                                      alignment: Alignment.topCenter,
-                                      children: [
-                                        ...previousChildren,
-                                        if (currentChild != null) currentChild,
-                                      ],
-                                    );
-                                  },
+                                        return Stack(
+                                          alignment: Alignment.topCenter,
+                                          children: [
+                                            ...previousChildren,
+                                            if (currentChild != null)
+                                              currentChild,
+                                          ],
+                                        );
+                                      },
                                   child: _isLoginSelected
-                                      ? const _LoginForm(
-                                          key: ValueKey(true),
-                                        )
-                                      : const _SignupForm(
-                                          key: ValueKey(false),
-                                        ),
+                                      ? const _LoginForm(key: ValueKey(true))
+                                      : const _SignupForm(key: ValueKey(false)),
                                 ),
                               ),
                             ),
@@ -238,9 +231,22 @@ class _SignupForm extends StatelessWidget {
       child: BlocConsumer<SignupCubit, SignupState>(
         listener: (context, state) {
           if (state.status == SignupStatus.success) {
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                const SnackBar(
+                  content: Text(
+                    'تم إنشاء الحساب بنجاح، يمكنك تسجيل الدخول الآن',
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
+                  ),
+                  backgroundColor: AppColors.primaryPurple,
+                  behavior: SnackBarBehavior.floating,
+                ),
+              );
+
             final authState = context.findAncestorStateOfType<_AuthPageState>();
             authState?._switchTo(true);
-            context.go(AppRoutes.home);
           }
         },
         builder: (context, state) {
@@ -316,9 +322,9 @@ class _ServerErrorBanner extends StatelessWidget {
               message,
               textDirection: TextDirection.rtl,
               textAlign: TextAlign.right,
-              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: AppColors.error,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium!.copyWith(color: AppColors.error),
             ),
           ),
         ],

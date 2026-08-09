@@ -71,11 +71,17 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     result.fold(
-      (failure) => emit(state.copyWith(errorMessage: failure.message)),
+      (failure) => emit(
+        state.copyWith(
+          errorMessage: failure.message,
+          cartEventId: state.cartEventId + 1,
+        ),
+      ),
       (items) => emit(
         state.copyWith(
           cartCount: items.fold<int>(0, (sum, e) => sum + e.quantity),
           cartEventId: state.cartEventId + 1,
+          errorMessage: null,
         ),
       ),
     );

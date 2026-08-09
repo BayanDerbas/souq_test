@@ -102,6 +102,19 @@ class AppDimensions {
     return isLandscape ? 4 : 2;
   }
 
+  static double profileAvatarSize(BuildContext context) =>
+    adaptive(context, mobile: 64, tablet: 72, desktop: 80);
+    
+
+  static double cartItemImageSize(BuildContext context) =>
+      adaptive(context, mobile: 64, tablet: 76, desktop: 84);
+
+  static double cartTabIconSize(BuildContext context) =>
+      adaptive(context, mobile: 18, tablet: 20, desktop: 22);
+
+  static double summaryFontSize(BuildContext context) =>
+      adaptive(context, mobile: 20, tablet: 22, desktop: 24);
+
   static double attachIconContainerSize(BuildContext context) =>
       adaptive(context, mobile: 56, tablet: 64, desktop: 72);
 

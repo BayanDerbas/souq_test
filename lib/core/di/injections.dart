@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import '../../features/auth/auth/data/login/data_services/login_service.dart';
 import '../../features/auth/auth/data/login/repositories/login_repository_impl.dart';
@@ -9,10 +10,18 @@ import '../../features/auth/auth/data/signup/repositories/signup_repository_impl
 import '../../features/auth/auth/domain/signup/repositories/signup_repository.dart';
 import '../../features/auth/auth/domain/signup/usecases/signup_usecase.dart';
 import '../../features/auth/auth/presentation/cubits/signup/signup_cubit.dart';
+import '../../features/auth/profile/data/data_services/users_service.dart';
+import '../../features/auth/profile/data/repositories/users_repository_impl.dart';
+import '../../features/auth/profile/domain/repositories/users_repository.dart';
+import '../../features/auth/profile/domain/usecases/get_all_users_usecase.dart';
+import '../../features/auth/profile/presentation/cubits/profile_cubit.dart';
 import '../../features/cart/data/data_services/cart_service.dart';
 import '../../features/cart/data/repositories/cart_repository_impl.dart';
 import '../../features/cart/domain/repositories/cart_repoitory.dart';
 import '../../features/cart/domain/usecases/add_to_cart/add_to_cart_usecase.dart';
+import '../../features/cart/domain/usecases/add_to_cart/get_saved_cart_usecase.dart';
+import '../../features/cart/domain/usecases/add_to_cart/move_cart_to_saved_usecase.dart';
+import '../../features/cart/domain/usecases/add_to_cart/update_cart_quantity_usecase.dart';
 import '../../features/cart/domain/usecases/get_carts/get_carts_usecase.dart';
 import '../../features/cart/domain/usecases/remove_from_cart/remove_from_cart_usecase.dart';
 import '../../features/cart/presentation/cubits/cart_cubit.dart';
@@ -36,11 +45,20 @@ Future<void> setupServiceLocator() async {
   final dio = await DioFactory.getDio();
   getIt.registerLazySingleton(() => dio);
 
+  // ── Users (fakestoreapi.com — separate host, no auth interceptors) ──────
+  getIt.registerLazySingleton<UsersService>(() => UsersService(getIt()));
+
+  getIt.registerLazySingleton<UsersRepository>(
+    () => UsersRepositoryImpl(getIt()),
+  );
+
+  getIt.registerLazySingleton(() => GetAllUsersUseCase(getIt()));
+
   // ── Login ──────────────────────────────────────────────
   getIt.registerLazySingleton<LoginService>(() => LoginService(getIt()));
 
   getIt.registerLazySingleton<LoginRepository>(
-    () => LoginRepositoryImpl(getIt()),
+    () => LoginRepositoryImpl(getIt(), getIt<UsersRepository>()),
   );
 
   getIt.registerLazySingleton(() => LoginUseCase(getIt()));
@@ -78,18 +96,29 @@ Future<void> setupServiceLocator() async {
 
   getIt.registerLazySingleton(() => GetProductDetailsUseCase(getIt()));
 
-  getIt.registerFactory(() => ProductDetailsCubit(getIt(), getIt<AddToCartUseCase>()));
+  getIt.registerFactory(
+    () => ProductDetailsCubit(getIt(), getIt<AddToCartUseCase>()),
+  );
 
   // ── Cart ───────────────────────────────────────────────
   getIt.registerLazySingleton<CartService>(() => CartService(getIt()));
-
   getIt.registerLazySingleton<CartRepository>(
-    () => CartRepositoryImpl(getIt()),
+    () => CartRepositoryImpl(
+      getIt<CartService>(),
+      getIt<GetAllUsersUseCase>(),
+      getIt<GetProductsUseCase>(),
+    ),
   );
-
   getIt.registerLazySingleton(() => AddToCartUseCase(getIt()));
   getIt.registerLazySingleton(() => GetCartItemsUseCase(getIt()));
   getIt.registerLazySingleton(() => RemoveFromCartUseCase(getIt()));
+  getIt.registerLazySingleton(() => GetSavedCartUseCase(getIt()));
+  getIt.registerLazySingleton(() => MoveCartToSavedUseCase(getIt()));
+  getIt.registerLazySingleton(() => UpdateCartQuantityUseCase(getIt()));
 
-  getIt.registerFactory(() => CartCubit(getIt(), getIt()));
+  getIt.registerFactory(
+    () => CartCubit(getIt(), getIt(), getIt(), getIt(), getIt()),
+  );
+  // ── Profile ────────────────────────────────────────────
+  getIt.registerFactory(() => ProfileCubit(getIt<GetAllUsersUseCase>()));
 }

@@ -12,7 +12,7 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
   final AddToCartUseCase addToCartUseCase;
 
   ProductDetailsCubit(this.getProductDetailsUseCase, this.addToCartUseCase)
-      : super(ProductDetailsState.initial());
+    : super(ProductDetailsState.initial());
 
   Future<void> loadProduct(int id) async {
     emit(state.copyWith(status: ProductDetailsStatus.loading));
@@ -20,14 +20,15 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
     final result = await getProductDetailsUseCase(id);
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: ProductDetailsStatus.failure,
-        errorMessage: failure.message,
-      )),
-      (product) => emit(state.copyWith(
-        status: ProductDetailsStatus.success,
-        product: product,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: ProductDetailsStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (product) => emit(
+        state.copyWith(status: ProductDetailsStatus.success, product: product),
+      ),
     );
   }
 
@@ -68,15 +69,21 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
     if (isClosed) return;
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        isAddingToCart: false,
-        errorMessage: failure.message,
-      )),
-      (_) => emit(state.copyWith(
-        isAddingToCart: false,
-        quantity: 1,
-        cartEventId: state.cartEventId + 1,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          isAddingToCart: false,
+          errorMessage: failure.message,
+          cartEventId: state.cartEventId + 1,
+        ),
+      ),
+      (_) => emit(
+        state.copyWith(
+          isAddingToCart: false,
+          quantity: 1,
+          cartEventId: state.cartEventId + 1,
+          errorMessage: null,
+        ),
+      ),
     );
   }
 }

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/assets/assets.gen.dart';
 import '../../../../core/config/theme/app_dimensions.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/networks/dio_factory.dart';
 import '../../../../core/routes/app_routes.dart';
-import '../../../../core/widgets/custom_loading.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -46,7 +46,7 @@ class _SplashPageState extends State<SplashPage>
   Future<void> _checkAuth() async {
     final results = await Future.wait([
       DioFactory.isLoggedIn(),
-      Future.delayed(const Duration(milliseconds: 2200)),
+      Future.delayed(const Duration(milliseconds: 1500)),
     ]);
 
     final isLoggedIn = results[0] as bool;
@@ -96,31 +96,18 @@ class _SplashPageState extends State<SplashPage>
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Container(
-                                width: logoSize,
-                                height: logoSize,
                                 decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(
-                                    AppDimensions.radiusXL,
+                                  borderRadius: BorderRadius.circular(18),
+                                  border: Border.all(
+                                    color: AppColors.lightPurple.withOpacity(0.3),
+                                    width: 2,
                                   ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: AppColors.black.withValues(
-                                        alpha: 0.12,
-                                      ),
-                                      blurRadius: 24,
-                                      offset: const Offset(0, 8),
-                                    ),
-                                  ],
                                 ),
-                                alignment: Alignment.center,
-                                child: Text(
-                                  'س',
-                                  style: TextStyle(
-                                    fontSize: logoSize * 0.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.primaryPurple,
-                                  ),
+                                child: Image.asset(
+                                  Assets.appIcon.path,
+                                  width: logoSize,
+                                  height: logoSize,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               Gap(AppDimensions.spaceXL),
@@ -132,9 +119,11 @@ class _SplashPageState extends State<SplashPage>
                                   color: AppColors.white,
                                 ),
                               ),
+
                               Gap(AppDimensions.spaceS),
+
                               Text(
-                                'تسؤق بأسلوب مختلف',
+                                'تسوق بأسلوب مختلف',
                                 style: TextStyle(
                                   fontSize: AppDimensions.fontM,
                                   color: AppColors.white.withValues(
@@ -146,8 +135,8 @@ class _SplashPageState extends State<SplashPage>
                           ),
                         ),
                       ),
-                      Gap(AppDimensions.spaceXXXL),
-                      const CustomLoading(color: AppColors.white),
+                      // Gap(AppDimensions.spaceXXXL),
+                      // const CustomLoading(color: AppColors.white),
                     ],
                   ),
                 ),
