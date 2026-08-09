@@ -6,14 +6,13 @@ const String kAllCategoryId = 'all';
 
 class HomeState extends Equatable {
   final HomeStatus status;
-
   final List<String> categories;
-
   final List<ProductEntity> products;
   final String selectedCategoryId;
   final String searchQuery;
   final int cartCount;
   final String? errorMessage;
+  final int cartEventId;
 
   const HomeState({
     required this.status,
@@ -23,6 +22,7 @@ class HomeState extends Equatable {
     required this.searchQuery,
     required this.cartCount,
     this.errorMessage,
+    this.cartEventId = 0,
   });
 
   factory HomeState.initial() => const HomeState(
@@ -53,6 +53,7 @@ class HomeState extends Equatable {
     String? searchQuery,
     int? cartCount,
     String? errorMessage,
+    int? cartEventId,
   }) {
     return HomeState(
       status: status ?? this.status,
@@ -62,6 +63,7 @@ class HomeState extends Equatable {
       searchQuery: searchQuery ?? this.searchQuery,
       cartCount: cartCount ?? this.cartCount,
       errorMessage: errorMessage,
+      cartEventId: cartEventId ?? this.cartEventId,
     );
   }
 
@@ -74,5 +76,6 @@ class HomeState extends Equatable {
         searchQuery,
         cartCount,
         errorMessage,
+        cartEventId,
       ];
 }

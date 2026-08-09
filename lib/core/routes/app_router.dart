@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/auth/presentation/pages/auth_page.dart';
+import '../../features/cart/presentation/pages/cart_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/product_details/presentation/pages/product_details_page.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
@@ -45,6 +46,11 @@ class AppRouter {
           return ProductDetailsPage(productId: id);
         },
       ),
+      GoRoute(
+        path: AppRoutes.cart,
+        name: 'cart',
+        builder: (context, state) => const CartPage(),
+),
     ],
   );
 }

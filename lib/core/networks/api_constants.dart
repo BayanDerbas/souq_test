@@ -5,4 +5,5 @@ class ApiConstants {
   static const products = '/products';
   static const categories = '/products/categories';
   static const productDetails = '/products/{id}';
+  static const carts = '/carts';
 }

@@ -10,8 +10,9 @@ class ProductDetailsState extends Equatable {
   final List<int> availableSizes;
   final String? selectedColor;
   final int? selectedSize;
-  final bool isFavorite;
+  final int quantity;
   final bool isAddingToCart;
+  final int cartEventId;
 
   const ProductDetailsState({
     this.status = ProductDetailsStatus.initial,
@@ -21,8 +22,9 @@ class ProductDetailsState extends Equatable {
     this.availableSizes = const [],
     this.selectedColor,
     this.selectedSize,
-    this.isFavorite = false,
+    this.quantity = 1,
     this.isAddingToCart = false,
+    this.cartEventId = 0,
   });
 
   factory ProductDetailsState.initial() => const ProductDetailsState();
@@ -35,8 +37,9 @@ class ProductDetailsState extends Equatable {
     List<int>? availableSizes,
     String? selectedColor,
     int? selectedSize,
-    bool? isFavorite,
+    int? quantity,
     bool? isAddingToCart,
+    int? cartEventId,
   }) {
     return ProductDetailsState(
       status: status ?? this.status,
@@ -46,8 +49,9 @@ class ProductDetailsState extends Equatable {
       availableSizes: availableSizes ?? this.availableSizes,
       selectedColor: selectedColor ?? this.selectedColor,
       selectedSize: selectedSize ?? this.selectedSize,
-      isFavorite: isFavorite ?? this.isFavorite,
+      quantity: quantity ?? this.quantity,
       isAddingToCart: isAddingToCart ?? this.isAddingToCart,
+      cartEventId: cartEventId ?? this.cartEventId,
     );
   }
 
@@ -60,7 +64,8 @@ class ProductDetailsState extends Equatable {
         availableSizes,
         selectedColor,
         selectedSize,
-        isFavorite,
+        quantity,
         isAddingToCart,
+        cartEventId,
       ];
 }

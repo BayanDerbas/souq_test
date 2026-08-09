@@ -124,9 +124,6 @@ class _AuthPageState extends State<AuthPage> {
                                   switchInCurve: Curves.easeOut,
                                   switchOutCurve: Curves.easeIn,
                                   transitionBuilder: (child, animation) {
-                                    // اتجاه السحب: يدخل من نفس جهة التبويب
-                                    // المضغوط (تسجيل الدخول = يمين،
-                                    // حساب جديد = شمال)
                                     final isEntering =
                                         child.key == ValueKey(_isLoginSelected);
                                     final beginOffset = isEntering

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 class AppColors {
   const AppColors._();
 
-  static const Color primaryPurple = Color(0xFF7B3FE4);
-  static const Color deepPurple = Color(0xFF4A1FA0);
+  static const Color primaryPurple = Color(0xFF8746EA);
+  static const Color deepPurple = Color(0xFF7432de);
   static const Color lightPurple = Color(0xFFB9A3EA);
   static const Color cardBackground = Color(0xFFF7F5FC);
   static const Color inputBorder = Color(0xFF8E5CE8);

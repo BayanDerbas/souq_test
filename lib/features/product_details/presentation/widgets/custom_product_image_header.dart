@@ -4,15 +4,11 @@ import '../../../../core/constants/app_colors.dart';
 
 class CustomProductImageHeader extends StatelessWidget {
   final String imageUrl;
-  final bool isFavorite;
-  final VoidCallback onFavoriteTap;
   final VoidCallback onBackTap;
 
   const CustomProductImageHeader({
     super.key,
     required this.imageUrl,
-    required this.isFavorite,
-    required this.onFavoriteTap,
     required this.onBackTap,
   });
 

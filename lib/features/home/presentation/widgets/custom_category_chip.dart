@@ -27,9 +27,9 @@ class CustomCategoryChip extends StatelessWidget {
           gradient: isSelected ? AppColors.buttonGradient : null,
           color: isSelected ? null : AppColors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: isSelected ? Colors.transparent : AppColors.lightPurple,
-          ),
+          // border: Border.all(
+          //   color: isSelected ? Colors.transparent : AppColors.lightPurple,
+          // ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

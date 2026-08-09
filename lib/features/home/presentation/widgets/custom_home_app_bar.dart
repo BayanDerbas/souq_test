@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class CustomHomeAppBar extends StatelessWidget {
   final String greeting;
-  final int cartCount;
+  final String title;
   final VoidCallback onCartTap;
 
   const CustomHomeAppBar({
     super.key,
     required this.greeting,
-    required this.cartCount,
+    this.title = 'اكتشف المنتجات',
     required this.onCartTap,
   });
 
@@ -17,39 +18,44 @@ class CustomHomeAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            IconButton(
-              onPressed: onCartTap,
-              icon: const Icon(Icons.shopping_bag_outlined, color: AppColors.white, size: 26),
+        InkWell(
+          onTap: onCartTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: AppColors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(16),
             ),
-            if (cartCount > 0)
-              Positioned(
-                right: 4,
-                top: 4,
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: Colors.redAccent,
-                    shape: BoxShape.circle,
-                  ),
-                  constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-                  child: Text(
-                    '$cartCount',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.white, fontSize: 10, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-          ],
+            child: const Icon(
+              Icons.shopping_cart_rounded,
+              color: AppColors.white,
+              size: 26,
+            ),
+          ),
         ),
         const Spacer(),
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(greeting,
-                style: TextStyle(color: AppColors.white.withValues(alpha: 0.8), fontSize: 18, fontWeight: FontWeight.w700)),
+            Text(
+              greeting,
+              style: TextStyle(
+                color: AppColors.white.withValues(alpha: 0.85),
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const Gap( 4),
+            Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ],
         ),
       ],
